@@ -4,11 +4,18 @@
 
 Command-line client for [Neckrez](https://neckrez.tech): rent a VPS, dedicated CPU, NVIDIA GPU or bare metal server, pay with crypto, and manage it from your terminal.
 
-- One file, Python 3.8+, standard library only. Nothing to `pip install`.
+- One file, Python 3.8+, standard library only. Install with `pip`, or download the single file.
 - Works with the public [Neckrez REST API](https://neckrez.tech/docs/api).
-- Servers run on Vultr, DigitalOcean, Linode and Hetzner, billed by the hour from one prepaid balance.
+- Servers run on Neckrez Cloud, Vultr, DigitalOcean, Linode and Hetzner, billed by the hour from one prepaid balance.
 
 ## Install
+
+```bash
+pip install neckrez-cli      # or: pipx install neckrez-cli
+neckrez --version
+```
+
+Or download the single file:
 
 ```bash
 curl -fsSL https://neckrez.tech/cli/neckrez -o /usr/local/bin/neckrez
@@ -69,7 +76,7 @@ neckrez topup --status <deposit-id>      # credited once the network confirms
 
 `SERVER` is an id, an id prefix or an exact name. Add `--json` to any command for machine-readable output.
 
-Useful `deploy` options: `--provider vultr|digitalocean|linode|hetzner`, `--os ubuntu --os-version 24.04`, `--app docker`, `--ssh-key [FILE]`, `--cloud-init FILE`, `--count N`, `--wait`.
+Useful `deploy` options: `--provider vultr|digitalocean|linode|hetzner|ncloud`, `--os ubuntu --os-version 24.04`, `--app docker`, `--ssh-key [FILE]`, `--cloud-init FILE`, `--count N`, `--wait`.
 
 ## Examples
 

@@ -31,7 +31,7 @@ import time
 import urllib.error
 import urllib.request
 
-VERSION = "0.1.4"
+VERSION = "0.2.0"
 DEFAULT_URL = "https://neckrez.tech"
 CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "neckrez", "config.json")
 
@@ -546,14 +546,14 @@ def build_parser():
 
     sp = add("plans", cmd_plans, "list plans with live prices")
     sp.add_argument("--type", choices=["vps", "dedicated", "gpu", "metal"], help="product line")
-    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner"])
+    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner", "ncloud"])
     sp.add_argument("--max-price", type=float, help="monthly price ceiling in USD")
     sp.add_argument("--available", action="store_true", help="only plans that can be ordered now")
     sp = add("locations", cmd_locations, "list locations")
-    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner"])
+    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner", "ncloud"])
     sp = add("os", cmd_os, "list operating systems and versions")
     sp.add_argument("name", nargs="?", help="only this OS id, e.g. ubuntu")
-    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner"])
+    sp.add_argument("--provider", choices=["vultr", "digitalocean", "linode", "hetzner", "ncloud"])
 
     add("ls", cmd_ls, "list your servers")
     sp = add("show", cmd_show, "full details of one server")
@@ -563,7 +563,7 @@ def build_parser():
     sp.add_argument("name", help="1-60 chars: letters, digits . _ -")
     sp.add_argument("--plan", required=True, help="plan id, see `neckrez plans`")
     sp.add_argument("--location", required=True, help="location code, e.g. AMS; see `neckrez locations`")
-    sp.add_argument("--provider", default="vultr", choices=["vultr", "digitalocean", "linode", "hetzner"])
+    sp.add_argument("--provider", default="vultr", choices=["vultr", "digitalocean", "linode", "hetzner", "ncloud"])
     sp.add_argument("--os", default="ubuntu", help="OS id (default ubuntu)")
     sp.add_argument("--os-version", default="", help='e.g. "24.04"; default is the newest')
     sp.add_argument("--app", help="one-click app id, e.g. docker, wireguard")

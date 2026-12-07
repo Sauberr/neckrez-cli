@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-12-07
+- On PyPI: `pip install neckrez-cli` (or `pipx install neckrez-cli`) puts `neckrez` on your PATH. The single-file download still works.
+- `--provider ncloud` (Neckrez Cloud) in `plans`, `locations`, `os` and `deploy`.
+
 ## 0.1.4 — 2026-11-25
 - `reset-password SERVER`: a new root password without a reinstall, through the server's recovery key (`--password` to choose it, `--port` if sshd is not on 22).
 
