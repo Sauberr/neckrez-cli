@@ -1,6 +1,7 @@
 # neckrez-cli
 
 [![tests](https://github.com/Sauberr/neckrez-cli/actions/workflows/test.yml/badge.svg)](https://github.com/Sauberr/neckrez-cli/actions/workflows/test.yml)
+[![docker](https://github.com/Sauberr/neckrez-cli/actions/workflows/docker.yml/badge.svg)](https://github.com/Sauberr/neckrez-cli/pkgs/container/neckrez)
 
 Command-line client for [Neckrez](https://neckrez.tech): rent a VPS, dedicated CPU, NVIDIA GPU or bare metal server, pay with crypto, and manage it from your terminal.
 
@@ -24,6 +25,15 @@ neckrez --version
 ```
 
 Or clone this repository and run `./neckrez`.
+
+Or run it in Docker (linux/amd64 and linux/arm64, no Python needed):
+
+```bash
+docker run --rm ghcr.io/sauberr/neckrez plans
+docker run --rm -e NECKREZ_API_KEY ghcr.io/sauberr/neckrez ls
+```
+
+To keep a saved login between runs, mount a volume: `docker run --rm -it -v neckrez:/home/neckrez/.config/neckrez ghcr.io/sauberr/neckrez login`. The image is also on Docker Hub as `sauberr/neckrez`. Tags: `latest`, `0.2` and `0.2.0`.
 
 ## Log in
 
